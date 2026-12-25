@@ -1,8 +1,45 @@
-# delta-demo
+# C++17 interview practice
 
-A small C program for practicing Git and GitHub.
+## 01 · Count subarrays with a target sum (Medium)
 
-## Build and run
+Given up to 100,000 signed 32-bit integers and a signed 32-bit target,
+count the non-empty contiguous subarrays that sum to the target.
+Overlapping subarrays count separately.
+
+**Example.** For `[1, -1, 2, 3]` and target `2`, the answer is **2**.
+The matches are `[1, -1, 2]` and `[2]`.
+
+**Try it first.** Why can a sliding window that shrinks whenever its sum
+exceeds the target miss the match in `[4, -2]` with target `2`?
+
+### Run the [solution and tests](dsa/subarray_sum.cpp)
+
+From the repository root with a C++17 compiler, run
+
+```sh
+g++ -std=c++17 -Wall -Wextra -pedantic dsa/subarray_sum.cpp -o ./subarray_sum
+./subarray_sum
+```
+
+Expected output is `8 cases passed`. Add your own cases to the test table in
+`main` as `{values, target, expected}`.
+
+### How the solution works
+
+A negative number can bring an oversized sum back down. Instead of discarding
+the start of the window, keep a frequency map of all earlier prefix sums.
+
+If the current sum is `P`, each earlier prefix with sum `P - target` gives
+one valid start. In the example, the prefix sum is zero both before the array
+and after `[1, -1]`. When the sum reaches two, both starts count.
+
+Look up matches **before** recording the current prefix. Otherwise a zero
+target would count empty subarrays. Use 64-bit sums and counts because
+100,000 zeros give 5,000,050,000 matches for a zero target.
+
+**Complexity.** Expected O(n) time with a hash map and O(n) extra space.
+
+## Original C warm-up
 
 Use a terminal on Linux or macOS with a C compiler such as GCC or Clang
 available as `cc`. From the directory containing `hello.c`, run
