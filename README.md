@@ -39,6 +39,51 @@ target would count empty subarrays. Use 64-bit sums and counts because
 
 **Complexity.** Expected O(n) time with a hash map and O(n) extra space.
 
+## 02 · Longest sensor run with at most k distinct IDs (Medium)
+
+A receiver logs one sensor ID per message, in arrival order. Find the length
+of the longest continuous stretch of messages from at most `k` different
+sensors. You cannot skip messages. Return zero for an empty log or `k = 0`.
+The log has at most 100,000 entries. IDs are signed integers and `k` is
+nonnegative.
+
+| Sensor IDs | k | Answer | One longest stretch |
+| --- | --- | --- | --- |
+| `[7, 7, 2, 7, 3, 3, 3, 7]` | 2 | 5 | `[7, 3, 3, 3, 7]` |
+| `[1, 2, 2, 2, 1]` | 1 | 3 | `[2, 2, 2]` |
+
+**Try it first.** In the first example, when the first 3 arrives, how
+many messages must leave the window before only two IDs remain?
+
+### Run the [solution and tests](dsa/longest_sensor_run.cpp)
+
+```sh
+g++ -std=c++17 -Wall -Wextra -pedantic dsa/longest_sensor_run.cpp -o ./longest_sensor_run
+./longest_sensor_run
+```
+
+Expected output is `9 cases passed`.
+
+### Why a sliding window works here
+
+Exercise 01 counted earlier sums. Here the map counts each ID in the
+current window. Adding a message cannot reduce the number of distinct IDs,
+even when the ID is negative. Once a starting position breaks the limit,
+extending the window can never make that start valid again.
+
+Move the right edge forward one message at a time. While the map holds
+more than `k` keys, remove the leftmost message and erase its key only when
+its count reaches zero. This leaves the longest valid window ending at
+each right edge. Keep the largest length seen.
+
+For example, `[7, 7, 2, 7, 3]` contains three IDs. Removing the first
+two 7s still leaves one 7. Removing the 2 finally restores the limit,
+leaving `[7, 3]`. The next three messages extend that window to length 5.
+
+**Complexity.** Both edges advance at most n times, so the expected time
+is O(n) with a hash map. At most min(n, k + 1) keys are stored, including
+the extra ID just before shrinking.
+
 ## Original C warm-up
 
 Use a terminal on Linux or macOS with a C compiler such as GCC or Clang
