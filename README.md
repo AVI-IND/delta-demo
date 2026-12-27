@@ -84,6 +84,46 @@ leaving `[7, 3]`. The next three messages extend that window to length 5.
 is O(n) with a hash map. At most min(n, k + 1) keys are stored, including
 the extra ID just before shrinking.
 
+## 03 · Wait for a higher sensor reading (Medium)
+
+A sensor records one signed integer every second. For each sample, return
+the number of seconds until the **first strictly higher** reading. Use zero
+if no later reading qualifies. The log can contain up to 100,000 samples.
+
+| Readings | Waits in seconds |
+| --- | --- |
+| `[6, 3, 3, 5, 7]` | `[4, 2, 1, 1, 0]` |
+| `[-2, -4, -2, 0]` | `[3, 1, 1, 0]` |
+
+**Try it first.** The two 3s both wait for the 5. What information do
+you need to keep so they get different answers?
+
+### Run the [solution and tests](dsa/waits_for_higher.cpp)
+
+```sh
+g++ -std=c++17 -Wall -Wextra -pedantic dsa/waits_for_higher.cpp -o ./waits_for_higher
+./waits_for_higher
+```
+
+Expected output is `8 cases passed`.
+
+### Why a monotonic stack works
+
+The previous exercise tracked one window. Now several samples can be waiting
+at once. Push their **indices** onto a stack. The corresponding readings
+stay in non-increasing order from bottom to top.
+
+When 5 arrives at index 3, pop index 2 and record a wait of 1. Pop index 1
+and record a wait of 2. Stop at index 0 because its reading is 6. Push
+index 3. When 7 arrives, it resolves both 5 and 6.
+
+Each popped index has just seen its first higher reading. Any earlier
+higher reading would already have popped it, since all readings above it
+are smaller or equal. Unresolved indices keep their initial zero.
+
+**Complexity.** Each index is pushed once and popped at most once, giving
+O(n) time. A decreasing log keeps every index pending, using O(n) extra space.
+
 ## Original C warm-up
 
 Use a terminal on Linux or macOS with a C compiler such as GCC or Clang
