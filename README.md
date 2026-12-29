@@ -124,6 +124,11 @@ are smaller or equal. Unresolved indices keep their initial zero.
 **Complexity.** Each index is pushed once and popped at most once, giving
 O(n) time. A decreasing log keeps every index pending, using O(n) extra space.
 
+## More C++17 exercises
+
+- [04 · Minimum frame capacity](dsa/minimum_frame_capacity.md) — binary search and greedy packing
+- [05 · Schedule sensor readings with cooldowns](dsa/sensor_cooldown.md) — dynamic programming
+
 ## Original C warm-up
 
 Use a terminal on Linux or macOS with a C compiler such as GCC or Clang
