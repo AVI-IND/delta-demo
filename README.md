@@ -129,6 +129,7 @@ O(n) time. A decreasing log keeps every index pending, using O(n) extra space.
 - [04 · Minimum frame capacity](dsa/minimum_frame_capacity.md) — binary search and greedy packing
 - [05 · Schedule sensor readings with cooldowns](dsa/sensor_cooldown.md) — dynamic programming
 - [06 · Broadcast a sensor update](dsa/sensor_broadcast.md) — multi-source breadth-first search
+- [07 · Merge timestamped sensor logs](dsa/merge_sensor_logs.md) — min-heap and k-way merge
 
 ## Original C warm-up
 
