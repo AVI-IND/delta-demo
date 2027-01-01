@@ -130,6 +130,7 @@ O(n) time. A decreasing log keeps every index pending, using O(n) extra space.
 - [05 · Schedule sensor readings with cooldowns](dsa/sensor_cooldown.md) — dynamic programming
 - [06 · Broadcast a sensor update](dsa/sensor_broadcast.md) — multi-source breadth-first search
 - [07 · Merge timestamped sensor logs](dsa/merge_sensor_logs.md) — min-heap and k-way merge
+- [08 · Peak simultaneous transmissions](dsa/peak_load.md) — sweep line and interval endpoints
 
 ## Original C warm-up
 
